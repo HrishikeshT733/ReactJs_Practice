@@ -1,0 +1,65 @@
+import { useState } from 'react'
+import {Chatbot} from 'supersimpledev'
+import './ChatInput.css'
+function ChatInput({ chatMessages,setChatMessages}){
+  const[inputText,setInputText]=useState('');
+ function saveInputText(event){
+    setInputText(event.target.value);
+ }
+  function handleKeyEvent(event){
+    if(event.key==="Enter"){
+      sendMessage();
+    }
+     if(event.key==="Escape"){
+      setInputText('');
+    }
+  }
+ 
+  function sendMessage(){
+    const newChatMessages=[
+          ...chatMessages,   //spread operator
+          {
+            message:inputText,
+            sender:'user',
+            id: crypto.randomUUID()
+          }    
+         ];
+
+   setChatMessages(newChatMessages);
+          const response=Chatbot.getResponse(inputText);
+         
+             setChatMessages([
+          ...newChatMessages,   //spread operator
+          {
+            message:response,
+            sender:'robot',
+            id: crypto.randomUUID()
+          }    
+         ]
+         );
+         setInputText('');
+  }
+      // Check if input is empty or only whitespace
+        const isInputEmpty = inputText.trim() === '';
+  return(
+    <div className="chat-input-container">
+      <input  
+     
+          placeholder="Send a message to ChatBot" size="30"
+          onChange={saveInputText}
+          value={inputText}
+          onKeyDown={handleKeyEvent}
+          className="chat-input"
+          required
+         minLength="1"
+      />
+      <button
+      onClick={sendMessage}
+      className="send-button"
+      disabled={isInputEmpty}
+      >Send</button>
+   
+    </div> 
+  );
+}
+export default ChatInput

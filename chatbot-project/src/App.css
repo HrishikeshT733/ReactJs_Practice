@@ -1,0 +1,27 @@
+
+  
+   .send-button{
+    background-color: green;
+    color: white;
+    padding: 12px 20px;
+    margin-left: 10px;
+    border:none;
+    border-radius: 10px;
+    font-size: 15px;
+    cursor: pointer;
+     transition: background-color 0.2s;
+   }
+     .send-button:disabled {
+        background-color: #cccccc;
+        cursor: not-allowed;
+      }
+ 
+   .app-container{
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+   }
+   
