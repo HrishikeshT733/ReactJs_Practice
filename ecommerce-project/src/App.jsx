@@ -10,13 +10,14 @@ import axios from 'axios';
 
 function App() {
     const[cart,setCart]=useState([]);
-      useEffect(()=>{
-
-        const fetchAppdata=async ()=>{
+       const loadCart=async ()=>{
        const response=await axios.get('/api/cart-items?expand=product');
        setCart(response.data);
         }
-        fetchAppdata();
+      useEffect(()=>{
+
+     
+        loadCart();
         // axios.get('/api/cart-items?expand=product')
         //           .then((response)=>{
         //             setCart(response.data);
@@ -28,7 +29,7 @@ function App() {
    <>
    <Routes>
     
-<Route index element={ <HomePage cart={cart} />} />
+<Route index element={ <HomePage cart={cart} loadCart={loadCart} />} />
 
 
 <Route path="checkout" element={<CheckoutPage cart={cart}/>}/>

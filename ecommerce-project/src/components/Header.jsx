@@ -7,7 +7,7 @@ export function Header({cart}) {
    totalQuantity+=cartItem.quantity;
 
     });
-    console.log(totalQuantity);
+   
 
     return (
         <div className="header">
